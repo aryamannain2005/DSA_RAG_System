@@ -1,0 +1,780 @@
+# Data Structures and Algorithms - Comprehensive Notes
+
+## Chapter 1: Introduction to Data Structures
+
+A data structure is a way of organizing and storing data so that it can be accessed and modified efficiently. The choice of data structure depends on the type of operations that need to be performed on the data.
+
+### Types of Data Structures:
+1. **Linear Data Structures**: Arrays, Linked Lists, Stacks, Queues
+2. **Non-Linear Data Structures**: Trees, Graphs
+3. **Hash-based Structures**: Hash Tables, Hash Maps
+
+---
+
+## Chapter 2: Arrays
+
+### Definition
+An array is a collection of elements stored at contiguous memory locations. Elements can be accessed using their index.
+
+### Time Complexity:
+- Access: O(1)
+- Search: O(n)
+- Insertion: O(n)
+- Deletion: O(n)
+
+### Space Complexity: O(n)
+
+### Python Implementation:
+```python
+# Creating an array
+arr = [1, 2, 3, 4, 5]
+
+# Accessing elements
+print(arr[0])  # Output: 1
+
+# Inserting at end
+arr.append(6)  # O(1) amortized
+
+# Inserting at specific position
+arr.insert(2, 10)  # O(n)
+
+# Deleting element
+arr.remove(10)  # O(n)
+```
+
+---
+
+## Chapter 3: Linked Lists
+
+### Definition
+A linked list is a linear data structure where elements are stored in nodes. Each node contains data and a reference (pointer) to the next node.
+
+### Types:
+1. **Singly Linked List**: Each node points to the next node
+2. **Doubly Linked List**: Each node points to both next and previous nodes
+3. **Circular Linked List**: Last node points back to the first node
+
+### Time Complexity:
+- Access: O(n)
+- Search: O(n)
+- Insertion at head: O(1)
+- Insertion at tail: O(n) for singly, O(1) for doubly with tail pointer
+- Deletion: O(n)
+
+### Space Complexity: O(n)
+
+### Python Implementation:
+```python
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+    
+    def insert_at_head(self, data):
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+    
+    def insert_at_tail(self, data):
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+            return
+        current = self.head
+        while current.next:
+            current = current.next
+        current.next = new_node
+    
+    def delete(self, data):
+        if not self.head:
+            return
+        if self.head.data == data:
+            self.head = self.head.next
+            return
+        current = self.head
+        while current.next and current.next.data != data:
+            current = current.next
+        if current.next:
+            current.next = current.next.next
+    
+    def display(self):
+        current = self.head
+        while current:
+            print(current.data, end=" -> ")
+            current = current.next
+        print("None")
+```
+
+---
+
+## Chapter 4: Stacks
+
+### Definition
+A stack is a linear data structure that follows the Last In First Out (LIFO) principle. Elements are added and removed from the same end called the "top".
+
+### Operations:
+- **Push**: Add element to top - O(1)
+- **Pop**: Remove element from top - O(1)
+- **Peek/Top**: View top element - O(1)
+- **isEmpty**: Check if stack is empty - O(1)
+
+### Applications:
+- Function call management (call stack)
+- Expression evaluation and conversion
+- Undo operations in editors
+- Browser back button
+- Balanced parentheses checking
+
+### Python Implementation:
+```python
+class Stack:
+    def __init__(self):
+        self.items = []
+    
+    def push(self, item):
+        self.items.append(item)
+    
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()
+        raise IndexError("Stack is empty")
+    
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+        raise IndexError("Stack is empty")
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+```
+
+---
+
+## Chapter 5: Queues
+
+### Definition
+A queue is a linear data structure that follows the First In First Out (FIFO) principle. Elements are added at the rear and removed from the front.
+
+### Types:
+1. **Simple Queue**: Basic FIFO queue
+2. **Circular Queue**: Last position connects to first
+3. **Priority Queue**: Elements have priorities
+4. **Deque (Double-ended Queue)**: Insert/delete from both ends
+
+### Operations:
+- **Enqueue**: Add element to rear - O(1)
+- **Dequeue**: Remove element from front - O(1)
+- **Front**: View front element - O(1)
+- **isEmpty**: Check if queue is empty - O(1)
+
+### Python Implementation:
+```python
+from collections import deque
+
+class Queue:
+    def __init__(self):
+        self.items = deque()
+    
+    def enqueue(self, item):
+        self.items.append(item)
+    
+    def dequeue(self):
+        if not self.is_empty():
+            return self.items.popleft()
+        raise IndexError("Queue is empty")
+    
+    def front(self):
+        if not self.is_empty():
+            return self.items[0]
+        raise IndexError("Queue is empty")
+    
+    def is_empty(self):
+        return len(self.items) == 0
+    
+    def size(self):
+        return len(self.items)
+```
+
+---
+
+## Chapter 6: Binary Trees
+
+### Definition
+A binary tree is a hierarchical data structure where each node has at most two children, referred to as left child and right child.
+
+### Types:
+1. **Full Binary Tree**: Every node has 0 or 2 children
+2. **Complete Binary Tree**: All levels filled except possibly the last
+3. **Perfect Binary Tree**: All internal nodes have 2 children, all leaves at same level
+4. **Balanced Binary Tree**: Height difference between subtrees is at most 1
+
+### Tree Traversals:
+1. **Inorder (Left, Root, Right)**: Gives sorted order for BST
+2. **Preorder (Root, Left, Right)**: Used for copying trees
+3. **Postorder (Left, Right, Root)**: Used for deleting trees
+4. **Level Order**: BFS traversal
+
+### Python Implementation:
+```python
+class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val, end=" ")
+        inorder(root.right)
+
+def preorder(root):
+    if root:
+        print(root.val, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val, end=" ")
+
+def level_order(root):
+    if not root:
+        return
+    queue = [root]
+    while queue:
+        node = queue.pop(0)
+        print(node.val, end=" ")
+        if node.left:
+            queue.append(node.left)
+        if node.right:
+            queue.append(node.right)
+```
+
+---
+
+## Chapter 7: Binary Search Tree (BST)
+
+### Definition
+A Binary Search Tree is a binary tree where for each node:
+- All nodes in the left subtree have values less than the node's value
+- All nodes in the right subtree have values greater than the node's value
+
+### Time Complexity:
+- Search: O(log n) average, O(n) worst case
+- Insertion: O(log n) average, O(n) worst case
+- Deletion: O(log n) average, O(n) worst case
+
+### Space Complexity: O(n)
+
+### Python Implementation:
+```python
+class BSTNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+class BST:
+    def __init__(self):
+        self.root = None
+    
+    def insert(self, val):
+        if not self.root:
+            self.root = BSTNode(val)
+        else:
+            self._insert_recursive(self.root, val)
+    
+    def _insert_recursive(self, node, val):
+        if val < node.val:
+            if node.left is None:
+                node.left = BSTNode(val)
+            else:
+                self._insert_recursive(node.left, val)
+        else:
+            if node.right is None:
+                node.right = BSTNode(val)
+            else:
+                self._insert_recursive(node.right, val)
+    
+    def search(self, val):
+        return self._search_recursive(self.root, val)
+    
+    def _search_recursive(self, node, val):
+        if node is None or node.val == val:
+            return node
+        if val < node.val:
+            return self._search_recursive(node.left, val)
+        return self._search_recursive(node.right, val)
+    
+    def find_min(self):
+        current = self.root
+        while current.left:
+            current = current.left
+        return current.val
+    
+    def find_max(self):
+        current = self.root
+        while current.right:
+            current = current.right
+        return current.val
+```
+
+---
+
+## Chapter 8: Sorting Algorithms
+
+### 8.1 Bubble Sort
+- **Time Complexity**: O(n²)
+- **Space Complexity**: O(1)
+- **Stable**: Yes
+
+```python
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        swapped = False
+        for j in range(0, n-i-1):
+            if arr[j] > arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+                swapped = True
+        if not swapped:
+            break
+    return arr
+```
+
+### 8.2 Selection Sort
+- **Time Complexity**: O(n²)
+- **Space Complexity**: O(1)
+- **Stable**: No
+
+```python
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        min_idx = i
+        for j in range(i+1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+```
+
+### 8.3 Insertion Sort
+- **Time Complexity**: O(n²)
+- **Space Complexity**: O(1)
+- **Stable**: Yes
+
+```python
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+        while j >= 0 and arr[j] > key:
+            arr[j+1] = arr[j]
+            j -= 1
+        arr[j+1] = key
+    return arr
+```
+
+### 8.4 Merge Sort
+- **Time Complexity**: O(n log n)
+- **Space Complexity**: O(n)
+- **Stable**: Yes
+
+```python
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+    
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+```
+
+### 8.5 Quick Sort
+- **Time Complexity**: O(n log n) average, O(n²) worst case
+- **Space Complexity**: O(log n)
+- **Stable**: No
+
+```python
+def quick_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    
+    return quick_sort(left) + middle + quick_sort(right)
+```
+
+### 8.6 Heap Sort
+- **Time Complexity**: O(n log n)
+- **Space Complexity**: O(1)
+- **Stable**: No
+
+```python
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+    
+    if left < n and arr[left] > arr[largest]:
+        largest = left
+    if right < n and arr[right] > arr[largest]:
+        largest = right
+    
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+def heap_sort(arr):
+    n = len(arr)
+    
+    # Build max heap
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    
+    # Extract elements
+    for i in range(n - 1, 0, -1):
+        arr[0], arr[i] = arr[i], arr[0]
+        heapify(arr, i, 0)
+    
+    return arr
+```
+
+---
+
+## Chapter 9: Searching Algorithms
+
+### 9.1 Linear Search
+- **Time Complexity**: O(n)
+- **Space Complexity**: O(1)
+
+```python
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+```
+
+### 9.2 Binary Search
+- **Time Complexity**: O(log n)
+- **Space Complexity**: O(1) iterative, O(log n) recursive
+- **Requirement**: Array must be sorted
+
+```python
+def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    
+    return -1
+
+# Recursive version
+def binary_search_recursive(arr, target, left, right):
+    if left > right:
+        return -1
+    
+    mid = (left + right) // 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] < target:
+        return binary_search_recursive(arr, target, mid + 1, right)
+    else:
+        return binary_search_recursive(arr, target, left, mid - 1)
+```
+
+---
+
+## Chapter 10: Graph Algorithms
+
+### Graph Representation
+1. **Adjacency Matrix**: 2D array where matrix[i][j] = 1 if edge exists
+2. **Adjacency List**: Array of lists where each list contains neighbors
+
+### 10.1 Breadth-First Search (BFS)
+- **Time Complexity**: O(V + E)
+- **Space Complexity**: O(V)
+- **Use Cases**: Shortest path in unweighted graph, level order traversal
+
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    result = []
+    
+    while queue:
+        vertex = queue.popleft()
+        result.append(vertex)
+        
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    
+    return result
+```
+
+### 10.2 Depth-First Search (DFS)
+- **Time Complexity**: O(V + E)
+- **Space Complexity**: O(V)
+- **Use Cases**: Cycle detection, topological sort, path finding
+
+```python
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+    
+    visited.add(start)
+    result = [start]
+    
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            result.extend(dfs(graph, neighbor, visited))
+    
+    return result
+
+# Iterative version
+def dfs_iterative(graph, start):
+    visited = set()
+    stack = [start]
+    result = []
+    
+    while stack:
+        vertex = stack.pop()
+        if vertex not in visited:
+            visited.add(vertex)
+            result.append(vertex)
+            stack.extend(reversed(graph[vertex]))
+    
+    return result
+```
+
+### 10.3 Dijkstra's Algorithm
+- **Time Complexity**: O((V + E) log V) with priority queue
+- **Space Complexity**: O(V)
+- **Use Case**: Shortest path in weighted graph with non-negative weights
+
+```python
+import heapq
+
+def dijkstra(graph, start):
+    distances = {vertex: float('infinity') for vertex in graph}
+    distances[start] = 0
+    pq = [(0, start)]
+    
+    while pq:
+        current_distance, current_vertex = heapq.heappop(pq)
+        
+        if current_distance > distances[current_vertex]:
+            continue
+        
+        for neighbor, weight in graph[current_vertex].items():
+            distance = current_distance + weight
+            
+            if distance < distances[neighbor]:
+                distances[neighbor] = distance
+                heapq.heappush(pq, (distance, neighbor))
+    
+    return distances
+```
+
+---
+
+## Chapter 11: Dynamic Programming
+
+### Definition
+Dynamic Programming is an optimization technique that solves complex problems by breaking them into simpler subproblems and storing their solutions.
+
+### Key Concepts:
+1. **Overlapping Subproblems**: Same subproblems are solved multiple times
+2. **Optimal Substructure**: Optimal solution contains optimal solutions to subproblems
+
+### Approaches:
+1. **Top-Down (Memoization)**: Recursive with caching
+2. **Bottom-Up (Tabulation)**: Iterative, building from base cases
+
+### 11.1 Fibonacci Sequence
+```python
+# Memoization
+def fib_memo(n, memo={}):
+    if n in memo:
+        return memo[n]
+    if n <= 1:
+        return n
+    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    return memo[n]
+
+# Tabulation
+def fib_tab(n):
+    if n <= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]
+
+# Space Optimized
+def fib_optimized(n):
+    if n <= 1:
+        return n
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+```
+
+### 11.2 Longest Common Subsequence (LCS)
+- **Time Complexity**: O(m * n)
+- **Space Complexity**: O(m * n)
+
+```python
+def lcs(text1, text2):
+    m, n = len(text1), len(text2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if text1[i-1] == text2[j-1]:
+                dp[i][j] = dp[i-1][j-1] + 1
+            else:
+                dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+    
+    return dp[m][n]
+```
+
+### 11.3 0/1 Knapsack Problem
+- **Time Complexity**: O(n * W)
+- **Space Complexity**: O(n * W)
+
+```python
+def knapsack(weights, values, capacity):
+    n = len(weights)
+    dp = [[0] * (capacity + 1) for _ in range(n + 1)]
+    
+    for i in range(1, n + 1):
+        for w in range(capacity + 1):
+            if weights[i-1] <= w:
+                dp[i][w] = max(
+                    dp[i-1][w],
+                    values[i-1] + dp[i-1][w - weights[i-1]]
+                )
+            else:
+                dp[i][w] = dp[i-1][w]
+    
+    return dp[n][capacity]
+```
+
+---
+
+## Chapter 12: Hash Tables
+
+### Definition
+A hash table is a data structure that implements an associative array, mapping keys to values using a hash function.
+
+### Time Complexity:
+- Average: O(1) for insert, delete, search
+- Worst: O(n) when many collisions occur
+
+### Collision Resolution:
+1. **Chaining**: Store colliding elements in a linked list
+2. **Open Addressing**: Find another empty slot (linear probing, quadratic probing)
+
+### Python Implementation:
+```python
+class HashTable:
+    def __init__(self, size=10):
+        self.size = size
+        self.table = [[] for _ in range(size)]
+    
+    def _hash(self, key):
+        return hash(key) % self.size
+    
+    def insert(self, key, value):
+        index = self._hash(key)
+        for pair in self.table[index]:
+            if pair[0] == key:
+                pair[1] = value
+                return
+        self.table[index].append([key, value])
+    
+    def get(self, key):
+        index = self._hash(key)
+        for pair in self.table[index]:
+            if pair[0] == key:
+                return pair[1]
+        raise KeyError(key)
+    
+    def delete(self, key):
+        index = self._hash(key)
+        for i, pair in enumerate(self.table[index]):
+            if pair[0] == key:
+                del self.table[index][i]
+                return
+        raise KeyError(key)
+```
+
+---
+
+## Summary: Time Complexity Comparison
+
+| Algorithm/DS | Access | Search | Insert | Delete |
+|-------------|--------|--------|--------|--------|
+| Array | O(1) | O(n) | O(n) | O(n) |
+| Linked List | O(n) | O(n) | O(1) | O(n) |
+| Stack | O(n) | O(n) | O(1) | O(1) |
+| Queue | O(n) | O(n) | O(1) | O(1) |
+| Hash Table | N/A | O(1) | O(1) | O(1) |
+| BST (avg) | O(log n) | O(log n) | O(log n) | O(log n) |
+| BST (worst) | O(n) | O(n) | O(n) | O(n) |
+
+| Sorting | Best | Average | Worst | Space |
+|---------|------|---------|-------|-------|
+| Bubble | O(n) | O(n²) | O(n²) | O(1) |
+| Selection | O(n²) | O(n²) | O(n²) | O(1) |
+| Insertion | O(n) | O(n²) | O(n²) | O(1) |
+| Merge | O(n log n) | O(n log n) | O(n log n) | O(n) |
+| Quick | O(n log n) | O(n log n) | O(n²) | O(log n) |
+| Heap | O(n log n) | O(n log n) | O(n log n) | O(1) |
